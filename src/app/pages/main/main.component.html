@@ -1,0 +1,43 @@
+<form #form="ngForm" (ngSubmit)="onSubmit(form)" class="main">
+  <div class="field">
+    <label class="heroes-title" for="name">Имя</label>
+    <input
+      id="name"
+      name="name"
+      [(ngModel)]="user"
+      minlength="2"
+      maxlength="50"
+      pattern="^[A-Za-zА-Яа-яЁё\\s-]+$"
+      heroName
+      required
+      class="input"
+      #nameInput="ngModel"
+    />
+  </div>
+
+  <div class="errors" *ngIf="nameInput.invalid && (nameInput.dirty || nameInput.touched)">
+    <small class="error" *ngIf="nameInput.errors?.['required']">Имя обязательно</small>
+    <small class="error" *ngIf="nameInput.errors?.['minlength']">Минимум 2 символа</small>
+    <small class="error" *ngIf="nameInput.errors?.['pattern']">Только буквы, пробел и дефис</small>
+    <small class="error" *ngIf="nameInput.errors?.['heroName']">Нельзя использовать букву “g”</small>
+  </div>
+
+  <div class="preview">{{ user | uppercase | star }}</div>
+
+  <button class="btn" type="submit" [disabled]="form.invalid || isSubmitting">
+    {{ isSubmitting ? 'Отправляем…' : 'Отправить' }}
+  </button>
+</form>
+
+<app-spinner *ngIf="isSubmitting"></app-spinner>
+
+<div class="heroes" *ngIf="heroes.length">
+  <div class="heroes-title">Добавленные герои</div>
+  <ul class="heroes-list">
+    <li class="hero" *ngFor="let hero of heroes; let i = index">
+      <span class="hero-index">{{ i + 1 }}.</span>
+      <span class="hero-name">{{ hero }}</span>
+    </li>
+  </ul>
+</div>
+

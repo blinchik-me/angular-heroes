@@ -1,0 +1,5 @@
+<div class="spinner-wrap" @fadeIn>
+  <div class="spinner" [@spin]="spinTick" (@spin.done)="onSpinDone($event)"></div>
+  <div class="spinner-text">Загрузка…</div>
+</div>
+
